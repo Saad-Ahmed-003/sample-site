@@ -3,63 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scented Aura - Perfume Landing Page</title>
-    <!-- Google Font - Inter -->
+    <title>ESSENZ - Perfume Landing Page</title>
+    <!-- Google Fonts - Playfair Display & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
         }
+        /* Using the rich, floral product shot for the Hero background */
         .hero-bg {
-            background-image: url('https://placehold.co/1920x1080/0d0d0d/e2e8f0?text=Scented+Aura+Collection');
+            background-image: url('1000007661.jpeg');
             background-size: cover;
             background-position: center;
         }
-        .product-card-bg {
-            background-image: url('https://placehold.co/600x600/1f2937/d1d5db?text=Perfume');
-            background-size: cover;
-            background-position: center;
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom CSS for on-scroll animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom styles for mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 antialiased">
+<body class="bg-stone-100 text-stone-800 antialiased">
 
-    <!-- Header -->
-    <header class="py-6 px-4 md:px-8 lg:px-12 flex justify-between items-center z-50 relative">
-        <a href="#" class="text-3xl font-bold text-white">Scented Aura</a>
+    <!-- Header Container (made relative for the absolute mobile menu) -->
+    <header class="py-6 px-4 md:px-8 lg:px-12 flex justify-between items-center z-50 relative bg-stone-100 shadow-md md:shadow-none">
+        <a href="#" class="text-3xl font-bold text-stone-900">ESSENZ</a>
+        
+        <!-- Desktop Navigation (Visible on md and up) -->
         <nav class="hidden md:flex items-center space-x-6">
-            <a href="#shop" class="text-sm font-medium hover:text-white transition-colors">Shop</a>
-            <a href="#about" class="text-sm font-medium hover:text-white transition-colors">About</a>
-            <a href="#contact" class="text-sm font-medium hover:text-white transition-colors">Contact</a>
+            <a href="#shop" class="text-sm font-medium hover:text-stone-600 transition-colors">Shop</a>
+            <a href="#about" class="text-sm font-medium hover:text-stone-600 transition-colors">About</a>
+            <a href="#quiz" class="text-sm font-medium hover:text-stone-600 transition-colors">Find Your Scent</a>
+            <a href="#contact" class="text-sm font-medium hover:text-stone-600 transition-colors">Contact</a>
             <div class="relative">
-                <input type="text" placeholder="Search..." class="py-2 px-4 rounded-full bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-300 w-24 hover:w-36">
+                <input type="text" placeholder="Search..." class="py-2 px-4 rounded-full bg-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-600 transition-all duration-300 w-24 hover:w-36">
             </div>
-            <button class="text-gray-400 hover:text-white transition-colors">
+            <button class="text-stone-500 hover:text-stone-600 transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
             </button>
         </nav>
-        <button class="md:hidden text-gray-400 hover:text-white transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        
+        <!-- Mobile Menu Toggle Button (Visible on small screens) -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden text-stone-700 hover:text-stone-900 transition-colors z-50">
+            <!-- Hamburger Icon -->
+            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+            <!-- Close Icon (Hidden initially) -->
+            <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
     </header>
 
+    <!-- Mobile Menu Drawer (Collapsible) -->
+    <div id="mobile-menu" class="md:hidden absolute top-[80px] left-0 w-full bg-stone-50 shadow-xl overflow-hidden max-h-0 opacity-0 z-40">
+        <div class="flex flex-col items-center py-6 space-y-6 px-4">
+            <!-- Navigation Links -->
+            <a href="#shop" class="text-lg font-medium text-stone-900 hover:text-stone-600 transition-colors w-full text-center py-2 border-b border-stone-200">Shop</a>
+            <a href="#about" class="text-lg font-medium text-stone-900 hover:text-stone-600 transition-colors w-full text-center py-2 border-b border-stone-200">About</a>
+            <a href="#quiz" class="text-lg font-medium text-stone-900 hover:text-stone-600 transition-colors w-full text-center py-2 border-b border-stone-200">Find Your Scent</a>
+            <a href="#contact" class="text-lg font-medium text-stone-900 hover:text-stone-600 transition-colors w-full text-center py-2">Contact</a>
+
+            <!-- Search and Cart for Mobile -->
+            <div class="w-full max-w-sm pt-4">
+                <input type="text" placeholder="Search..." class="w-full py-3 px-6 rounded-full bg-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-600">
+            </div>
+            <button class="text-stone-700 hover:text-stone-900 transition-colors flex items-center space-x-2 pb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span class="text-base font-medium">Shopping Cart</span>
+            </button>
+        </div>
+    </div>
+
     <main>
         <!-- Hero Section -->
         <section id="hero" class="hero-bg h-[calc(100vh-80px)] w-full flex items-center justify-center p-4 text-center">
-            <div class="bg-gray-900 bg-opacity-50 p-8 rounded-xl max-w-2xl mx-auto backdrop-blur-sm">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">Crafted Scents for Every Soul</h1>
-                <p class="mt-4 text-sm md:text-lg text-gray-300 font-light">
+            <div class="bg-stone-50 bg-opacity-40 p-8 rounded-xl max-w-2xl mx-auto backdrop-blur-sm shadow-xl animate-fade-in-up">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-stone-900 leading-tight">Crafted Scents for Every Soul</h1>
+                <p class="mt-4 text-sm md:text-lg text-stone-600 font-light">
                     Explore our curated collection of luxury fragrances, designed to evoke emotion and memory.
                 </p>
-                <a href="#shop" class="mt-8 inline-block px-8 py-3 bg-indigo-600 text-white text-sm font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition-all duration-300">
+                <a href="#shop" class="mt-8 inline-block px-8 py-3 bg-stone-700 text-stone-100 text-sm font-semibold rounded-full shadow-lg hover:bg-stone-600 transition-all duration-300">
                     Discover Our Collection
                 </a>
             </div>
@@ -67,124 +112,353 @@
 
         <!-- Featured Products Section -->
         <section id="shop" class="py-20 px-4 md:px-8 lg:px-12">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Featured Fragrances</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-stone-900 fade-in-up">Featured Fragrances</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Product Card 1 -->
-                <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300">
-                    <div class="w-full h-64 bg-gray-700 rounded-lg overflow-hidden relative mb-4">
-                        <img src="https://placehold.co/600x600/1f2937/d1d5db?text=Aqua" alt="Aqua Perfume" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300 shadow-md hover:shadow-xl fade-in-up" style="transition-delay: 100ms;">
+                    <div class="w-full h-64 bg-stone-200 rounded-lg overflow-hidden relative mb-4">
+                        <img src="1000007663.jpeg" alt="Aqua Perfume" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-stone-900 bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <span class="text-white text-lg font-bold">Quick View</span>
                         </div>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Aqua Mist</h3>
-                    <p class="text-gray-400 text-sm mt-1">Fresh & Clean</p>
-                    <p class="text-white text-xl font-bold mt-2">$89.00</p>
-                    <button class="mt-4 px-6 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-full hover:bg-indigo-700 transition-colors duration-300">Add to Cart</button>
+                    <h3 class="text-lg font-semibold text-stone-900">Aqua Mist</h3>
+                    <p class="text-stone-500 text-sm mt-1">Fresh & Clean</p>
+                    <p class="text-stone-900 text-xl font-bold mt-2">$89.00</p>
+                    <button class="mt-4 px-6 py-2 bg-stone-700 text-stone-100 text-xs font-semibold rounded-full hover:bg-stone-600 transition-colors duration-300">Add to Cart</button>
                 </div>
                 <!-- Product Card 2 -->
-                <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300">
-                    <div class="w-full h-64 bg-gray-700 rounded-lg overflow-hidden relative mb-4">
-                        <img src="https://placehold.co/600x600/1f2937/d1d5db?text=Noir" alt="Noir Perfume" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300 shadow-md hover:shadow-xl fade-in-up" style="transition-delay: 200ms;">
+                    <div class="w-full h-64 bg-stone-200 rounded-lg overflow-hidden relative mb-4">
+                        <img src="1000007662.jpeg" alt="Noir Perfume" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-stone-900 bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <span class="text-white text-lg font-bold">Quick View</span>
                         </div>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Velvet Noir</h3>
-                    <p class="text-gray-400 text-sm mt-1">Bold & Mysterious</p>
-                    <p class="text-white text-xl font-bold mt-2">$125.00</p>
-                    <button class="mt-4 px-6 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-full hover:bg-indigo-700 transition-colors duration-300">Add to Cart</button>
+                    <h3 class="text-lg font-semibold text-stone-900">Velvet Noir</h3>
+                    <p class="text-stone-500 text-sm mt-1">Bold & Mysterious</p>
+                    <p class="text-stone-900 text-xl font-bold mt-2">$125.00</p>
+                    <button class="mt-4 px-6 py-2 bg-stone-700 text-stone-100 text-xs font-semibold rounded-full hover:bg-stone-600 transition-colors duration-300">Add to Cart</button>
                 </div>
                 <!-- Product Card 3 -->
-                <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300">
-                    <div class="w-full h-64 bg-gray-700 rounded-lg overflow-hidden relative mb-4">
-                        <img src="https://placehold.co/600x600/1f2937/d1d5db?text=Rose" alt="Rose Perfume" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300 shadow-md hover:shadow-xl fade-in-up" style="transition-delay: 300ms;">
+                    <div class="w-full h-64 bg-stone-200 rounded-lg overflow-hidden relative mb-4">
+                        <img src="1000007666.jpeg" alt="Rose Perfume" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-stone-900 bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <span class="text-white text-lg font-bold">Quick View</span>
                         </div>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Eternal Rose</h3>
-                    <p class="text-gray-400 text-sm mt-1">Floral & Romantic</p>
-                    <p class="text-white text-xl font-bold mt-2">$95.00</p>
-                    <button class="mt-4 px-6 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-full hover:bg-indigo-700 transition-colors duration-300">Add to Cart</button>
+                    <h3 class="text-lg font-semibold text-stone-900">Eternal Rose</h3>
+                    <p class="text-stone-500 text-sm mt-1">Floral & Romantic</p>
+                    <p class="text-900 text-xl font-bold mt-2">$95.00</p>
+                    <button class="mt-4 px-6 py-2 bg-stone-700 text-stone-100 text-xs font-semibold rounded-full hover:bg-stone-600 transition-colors duration-300">Add to Cart</button>
                 </div>
                 <!-- Product Card 4 -->
-                <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300">
-                    <div class="w-full h-64 bg-gray-700 rounded-lg overflow-hidden relative mb-4">
-                        <img src="https://placehold.co/600x600/1f2937/d1d5db?text=Wood" alt="Wood Perfume" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center group transition-transform hover:scale-105 duration-300 shadow-md hover:shadow-xl fade-in-up" style="transition-delay: 400ms;">
+                    <div class="w-full h-64 bg-stone-200 rounded-lg overflow-hidden relative mb-4">
+                        <img src="image.jpeg" alt="Wood Perfume" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-stone-900 bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <span class="text-white text-lg font-bold">Quick View</span>
                         </div>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Forest Spice</h3>
-                    <p class="text-gray-400 text-sm mt-1">Earthy & Woody</p>
-                    <p class="text-white text-xl font-bold mt-2">$110.00</p>
-                    <button class="mt-4 px-6 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-full hover:bg-indigo-700 transition-colors duration-300">Add to Cart</button>
+                    <h3 class="text-lg font-semibold text-stone-900">Forest Spice</h3>
+                    <p class="text-stone-500 text-sm mt-1">Earthy & Woody</p>
+                    <p class="text-stone-900 text-xl font-bold mt-2">$110.00</p>
+                    <button class="mt-4 px-6 py-2 bg-stone-700 text-stone-100 text-xs font-semibold rounded-full hover:bg-stone-600 transition-colors duration-300">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Find Your Scent Quiz -->
+        <section id="quiz" class="py-20 px-4 md:px-8 lg:px-12 bg-stone-200 text-center fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-stone-900">Find Your Perfect Scent</h2>
+            <p class="text-stone-700 mb-8 max-w-2xl mx-auto">
+                Not sure where to start? Take our quick quiz to discover a fragrance that matches your unique personality.
+            </p>
+            <div id="quiz-container" class="bg-white rounded-xl shadow-xl p-8 max-w-lg mx-auto">
+                <div id="quiz-start" class="text-center">
+                    <button id="start-quiz-btn" class="px-8 py-3 bg-stone-700 text-stone-100 font-semibold rounded-full shadow-lg hover:bg-stone-600 transition-colors duration-300">
+                        Start Quiz
+                    </button>
+                </div>
+                <div id="quiz-questions" class="hidden text-left">
+                    <!-- Quiz questions will be dynamically injected here -->
+                </div>
+                <div id="quiz-result" class="hidden text-center">
+                    <!-- Quiz result will be dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Ingredients Section -->
+        <section id="ingredients" class="py-20 px-4 md:px-8 lg:px-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-stone-900 fade-in-up">Our Ingredients</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ingredient Card 1: Placeholder remaining -->
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center shadow-md fade-in-up" style="transition-delay: 100ms;">
+                    <img src="https://placehold.co/100x100/3e3933/f5f5f4?text=Jasmine" alt="Jasmine Icon" class="rounded-full mb-4">
+                    <h3 class="text-xl font-bold text-stone-900">Jasmine</h3>
+                    <p class="text-stone-500 text-sm mt-2 leading-relaxed">
+                        A classic and intoxicating floral note, Jasmine adds a rich, sweet, and sensual aroma that is often the heart of many of our most popular fragrances.
+                    </p>
+                </div>
+                <!-- Ingredient Card 2: Placeholder remaining -->
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center shadow-md fade-in-up" style="transition-delay: 200ms;">
+                    <img src="https://placehold.co/100x100/3e3933/f5f5f4?text=Sandalwood" alt="Sandalwood Icon" class="rounded-full mb-4">
+                    <h3 class="text-xl font-bold text-stone-900">Sandalwood</h3>
+                    <p class="text-stone-500 text-sm mt-2 leading-relaxed">
+                        Known for its creamy, smooth, and warm character, Sandalwood provides a deep, woody base note that lingers beautifully on the skin.
+                    </p>
+                </div>
+                <!-- Ingredient Card 3: Placeholder remaining -->
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center shadow-md fade-in-up" style="transition-delay: 300ms;">
+                    <img src="https://placehold.co/100x100/3e3933/f5f5f4?text=Bergamot" alt="Bergamot Icon" class="rounded-full mb-4">
+                    <h3 class="text-xl font-bold text-stone-900">Bergamot</h3>
+                    <p class="text-stone-500 text-sm mt-2 leading-relaxed">
+                        This citrus fruit offers a zesty, vibrant top note that is both uplifting and elegant. It's often used to create a fresh and sparkling first impression.
+                    </p>
                 </div>
             </div>
         </section>
 
         <!-- Brand Story Section -->
-        <section id="about" class="py-20 px-4 md:px-8 lg:px-12 bg-gray-800">
+        <section id="about" class="py-20 px-4 md:px-8 lg:px-12 bg-stone-200 fade-in-up">
             <div class="flex flex-col lg:flex-row items-center gap-12">
                 <div class="lg:w-1/2">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Our Story</h2>
-                    <p class="text-gray-300 leading-relaxed mb-4">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-stone-900">Our Story</h2>
+                    <p class="text-stone-700 leading-relaxed mb-4">
                         Founded on the principle that fragrance is an extension of one's identity, Scented Aura was born. We believe in the power of scent to transport, inspire, and define. Each bottle is a testament to our commitment to craftsmanship, using only the finest ingredients sourced globally. Our creations are not just perfumes; they are liquid narratives waiting to be told.
                     </p>
-                    <p class="text-gray-300 leading-relaxed">
+                    <p class="text-stone-700 leading-relaxed">
                         We meticulously blend tradition with innovation, honoring the art of perfumery while exploring new olfactory horizons. Join us on this aromatic journey and find the scent that truly speaks to you.
                     </p>
-                    <a href="#" class="mt-6 inline-block text-indigo-400 hover:text-indigo-300 font-semibold transition-colors duration-300">Learn More &rarr;</a>
+                    <a href="#" class="mt-6 inline-block text-stone-700 hover:text-stone-600 font-semibold transition-colors duration-300">Learn More &rarr;</a>
                 </div>
                 <div class="lg:w-1/2 relative">
-                    <img src="https://placehold.co/800x600/111827/9ca3af?text=Brand+Image" alt="Brand Story" class="rounded-xl shadow-2xl w-full">
+                    <!-- Placeholder remaining: Recommend creating a lifestyle/brand atmosphere shot -->
+                    <img src="1000007672.jpeg" alt="Brand Story" class="rounded-xl shadow-2xl w-full">
                 </div>
             </div>
         </section>
 
         <!-- Newsletter Section -->
-        <section id="contact" class="py-20 px-4 md:px-8 lg:px-12 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay in the Loop</h2>
-            <p class="text-gray-400 mb-8 max-w-lg mx-auto">
+        <section id="contact" class="py-20 px-4 md:px-8 lg:px-12 text-center fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-stone-900">Stay in the Loop</h2>
+            <p class="text-stone-600 mb-8 max-w-lg mx-auto">
                 Be the first to know about new arrivals, exclusive offers, and special events.
             </p>
             <form id="newsletter-form" class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <input type="email" placeholder="Enter your email" required class="w-full sm:w-80 px-5 py-3 rounded-full bg-gray-800 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors duration-300">
-                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition-colors duration-300">
+                <input type="email" placeholder="Enter your email" required class="w-full sm:w-80 px-5 py-3 rounded-full bg-white text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-600 transition-colors duration-300 shadow-inner">
+                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-stone-700 text-stone-100 font-semibold rounded-full shadow-lg hover:bg-stone-600 transition-colors duration-300">
                     Subscribe
                 </button>
             </form>
-            <div id="message-box" class="mt-4 text-green-400 opacity-0 transition-opacity duration-300"></div>
+            <div id="message-box" class="mt-4 text-stone-600 opacity-0 transition-opacity duration-300"></div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 py-10 px-4 md:px-8 lg:px-12 text-center text-gray-400">
+    <footer class="bg-stone-200 py-10 px-4 md:px-8 lg:px-12 text-center text-stone-600">
         <div class="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
             <div class="mb-4 md:mb-0">
                 <p>&copy; 2024 Scented Aura. All Rights Reserved.</p>
             </div>
             <div class="flex space-x-6 mb-4 md:mb-0">
-                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
-                <a href="#" class="hover:text-white transition-colors">Shipping & Returns</a>
+                <a href="#" class="hover:text-stone-800 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-stone-800 transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-stone-800 transition-colors">Shipping & Returns</a>
             </div>
         </div>
     </footer>
 
     <script>
-        document.getElementById('newsletter-form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const messageBox = document.getElementById('message-box');
-            messageBox.textContent = 'Thank you for subscribing!';
-            messageBox.classList.remove('opacity-0');
-            messageBox.classList.add('opacity-100');
-            setTimeout(() => {
-                messageBox.classList.remove('opacity-100');
-                messageBox.classList.add('opacity-0');
-            }, 3000);
-            this.reset();
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Global Utility Functions ---
+
+            // Function for the on-scroll fade-in effect
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => observer.observe(el));
+
+
+            // --- Navbar Mobile Logic ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            function toggleMobileMenu() {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+
+                if (isExpanded) {
+                    // Close menu: Reset classes and attributes
+                    mobileMenu.style.maxHeight = '0';
+                    mobileMenu.classList.remove('opacity-100');
+                    mobileMenu.classList.add('opacity-0');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    // Open menu: Set max height to content height for smooth slide-down
+                    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+                    mobileMenu.classList.remove('opacity-0');
+                    mobileMenu.classList.add('opacity-100');
+                    menuIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Close menu when a link is clicked
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                        // Use a small timeout to let the click event finish before closing
+                        setTimeout(toggleMobileMenu, 100);
+                    }
+                });
+            });
+
+
+            // --- Newsletter form submission ---
+            document.getElementById('newsletter-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const messageBox = document.getElementById('message-box');
+                messageBox.textContent = 'Thank you for subscribing!';
+                messageBox.classList.remove('opacity-0');
+                messageBox.classList.add('opacity-100');
+                setTimeout(() => {
+                    messageBox.classList.remove('opacity-100');
+                    messageBox.classList.add('opacity-0');
+                }, 3000);
+                this.reset();
+            });
+
+            // --- Scent Quiz Logic ---
+            const quizData = [
+                {
+                    question: "What mood do you want to evoke?",
+                    answers: [
+                        { text: "Calm & Fresh", scent: "aqua" },
+                        { text: "Bold & Confident", scent: "noir" },
+                        { text: "Romantic & Gentle", scent: "rose" },
+                        { text: "Earthy & Grounded", scent: "wood" }
+                    ]
+                },
+                {
+                    question: "What time of day will you wear it?",
+                    answers: [
+                        { text: "Morning", scent: "aqua" },
+                        { text: "Evening", scent: "noir" },
+                        { text: "Afternoon", scent: "rose" },
+                        { text: "Anytime", scent: "wood" }
+                    ]
+                },
+                {
+                    question: "Which of these scents do you prefer?",
+                    answers: [
+                        { text: "Ocean breeze", scent: "aqua" },
+                        { text: "Rich spices", scent: "noir" },
+                        { text: "Sweet flowers", scent: "rose" },
+                        { text: "Forest woods", scent: "wood" }
+                    ]
+                }
+            ];
+
+            let quizScores = {
+                aqua: 0,
+                noir: 0,
+                rose: 0,
+                wood: 0
+            };
+
+            let currentQuestionIndex = 0;
+            const startBtn = document.getElementById('start-quiz-btn');
+            const quizStart = document.getElementById('quiz-start');
+            const quizQuestions = document.getElementById('quiz-questions');
+            const quizResult = document.getElementById('quiz-result');
+
+            startBtn.addEventListener('click', startQuiz);
+
+            function startQuiz() {
+                quizStart.classList.add('hidden');
+                quizQuestions.classList.remove('hidden');
+                currentQuestionIndex = 0;
+                // Reset scores
+                quizScores = { aqua: 0, noir: 0, rose: 0, wood: 0 };
+                displayQuestion();
+            }
+
+            function displayQuestion() {
+                if (currentQuestionIndex < quizData.length) {
+                    const questionData = quizData[currentQuestionIndex];
+                    quizQuestions.innerHTML = `
+                        <p class="text-xl font-semibold text-stone-900 mb-6">${questionData.question}</p>
+                        <div class="space-y-4">
+                            ${questionData.answers.map(answer => `
+                                <button class="answer-btn w-full px-6 py-3 bg-stone-100 text-stone-800 rounded-full hover:bg-stone-300 transition-colors duration-300" data-scent="${answer.scent}">
+                                    ${answer.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                    document.querySelectorAll('.answer-btn').forEach(btn => {
+                        btn.addEventListener('click', handleAnswer);
+                    });
+                } else {
+                    showResult();
+                }
+            }
+
+            function handleAnswer(event) {
+                const selectedScent = event.target.dataset.scent;
+                quizScores[selectedScent]++;
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+
+            function showResult() {
+                let maxScore = 0;
+                let recommendedScent = "Aqua Mist"; // Default recommendation
+
+                for (const scent in quizScores) {
+                    if (quizScores[scent] > maxScore) {
+                        maxScore = quizScores[scent];
+                        if (scent === "aqua") recommendedScent = "Aqua Mist";
+                        if (scent === "noir") recommendedScent = "Velvet Noir";
+                        if (scent === "rose") recommendedScent = "Eternal Rose";
+                        if (scent === "wood") recommendedScent = "Forest Spice";
+                    }
+                }
+
+                quizQuestions.classList.add('hidden');
+                quizResult.classList.remove('hidden');
+                quizResult.innerHTML = `
+                    <p class="text-2xl font-bold text-stone-900 mb-4">Your Perfect Scent Is...</p>
+                    <p class="text-xl text-stone-700 font-semibold mb-6">${recommendedScent}!</p>
+                    <p class="text-stone-500 mb-8">This fragrance is a perfect match for you based on your preferences. Enjoy!</p>
+                    <a href="#shop" class="inline-block px-8 py-3 bg-stone-700 text-stone-100 text-sm font-semibold rounded-full shadow-lg hover:bg-stone-600 transition-colors duration-300">
+                        View Product
+                    </a>
+                    <button id="restart-quiz-btn" class="mt-4 px-6 py-2 bg-stone-300 text-stone-800 rounded-full hover:bg-stone-400 transition-colors duration-300">
+                        Retake Quiz
+                    </button>
+                `;
+                document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+                    quizResult.classList.add('hidden');
+                    quizStart.classList.remove('hidden');
+                });
+            }
         });
     </script>
 </body>
